@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wanderly Travel Agency</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Theme Variables */
+    :root {
+      --accent: #0ea5e9;
+      --bg-gradient: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --card-bg: #ffffff;
+      --nav-bg: rgba(255, 255, 255, 0.8);
+      --border: rgba(15, 23, 42, 0.08);
+      --input-bg: #ffffff;
+    }
+
+    /* Dark Mode Variables */
+    body.dark-mode {
+      --bg-gradient: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --card-bg: #1e293b;
+      --nav-bg: rgba(15, 23, 42, 0.9);
+      --border: rgba(255, 255, 255, 0.1);
+      --input-bg: #334155;
+    }
+
+    * { box-sizing: border-box; transition: background-color 0.3s ease, color 0.3s ease; }
+    html, body { margin: 0; font-family: 'Inter', sans-serif; color: var(--text-main); background: var(--bg-gradient); scroll-behavior: smooth; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Header & Nav */
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 28px; background: var(--nav-bg); position: sticky; top: 0; backdrop-filter: blur(10px); z-index: 100; border-bottom: 1px solid var(--border); }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+    .brand .logo { width: 40px; height: 40px; border-radius: 8px; background: var(--accent); display: flex; align-items: center; justify-content: center; color: white; }
+    .menu { display: flex; gap: 24px; align-items: center; }
+    .menu a:hover { color: var(--accent); }
+    
+    .btn { padding: 10px 20px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 600; border: none; cursor: pointer; transition: opacity 0.2s; }
+    .btn:hover { opacity: 0.9; }
+
+    /* Theme Toggle */
+    .theme-toggle { background: var(--border); border: none; padding: 8px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+
+    /* Main Layout */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .hero-wrapper { display: grid; grid-template-columns: 1fr 380px; gap: 40px; padding: 40px 0; }
+
+    /* Search & Filters */
+    .search-bar { background: var(--card-bg); padding: 20px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); display: flex; gap: 12px; margin-bottom: 30px; border: 1px solid var(--border); }
+    .search-bar input, .search-bar select { flex: 1; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text-main); }
+
+    /* Grid & Cards */
+    .section-title { margin-bottom: 24px; font-size: 2rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+    .card { background: var(--card-bg); border-radius: 16px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+    .card img { width: 100%; height: 200px; object-fit: cover; }
+    .card-body { padding: 20px; }
+    .tag { font-size: 11px; padding: 4px 10px; border-radius: 20px; background: rgba(14, 165, 233, 0.1); color: var(--accent); font-weight: 600; margin-right: 5px; }
+
+    /* Testimonials Section */
+    .testimonials-section { padding: 60px 0; border-top: 1px solid var(--border); }
+    .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .testimonial-card { background: var(--card-bg); padding: 24px; border-radius: 16px; border: 1px solid var(--border); }
+    .user-info { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
+    .user-info img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+    .stars { color: #fbbf24; margin-bottom: 10px; }
+
+    /* Sidebar Booking */
+    .booking-sidebar { background: var(--card-bg); padding: 28px; border-radius: 20px; border: 1px solid var(--border); height: sticky; top: 100px; }
+    .field { margin-bottom: 15px; }
+    .field label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+    .field input, .field select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text-main); }
+
+    /* Special Deals Banner */
+    .deals-banner { background: linear-gradient(90deg, #0ea5e9, #6366f1); color: white; padding: 40px; border-radius: 20px; margin: 40px 0; display: flex; justify-content: space-between; align-items: center; }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero-wrapper { grid-template-columns: 1fr; }
+      .menu { display: none; }
+    }
+
+    footer { text-align: center; padding: 40px; color: var(--text-muted); border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="brand">
+      <div class="logo">W</div>
+      <div>
+        <div style="font-size:18px">Wanderly</div>
+        <div style="font-size:12px;color:var(--text-muted)">Travel Agency</div>
+      </div>
+    </div>
+    <nav class="menu">
+      <a href="#destinations">Destinations</a>
+      <a href="#deals">Deals</a>
+      <a href="#testimonials">Reviews</a>
+      <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">🌙</button>
+      <button class="btn" id="bookNowNav">Book Now</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="hero-wrapper">
+      <section>
+        <h1>Explore the World <br><span style="color:var(--accent)">Without Limits</span></h1>
+        <p style="color:var(--text-muted); font-size: 1.1rem; margin-bottom: 30px;">Premium travel experiences curated for the modern explorer. Join 10,000+ happy travelers.</p>
+
+        <div class="search-bar">
+          <input type="text" id="searchDest" placeholder="Where to? (e.g. Paris)">
+          <select>
+            <option>All Types</option>
+            <option>Beach</option>
+            <option>City</option>
+            <option>Mountains</option>
+          </select>
+          <button class="btn" id="searchBtn">Find Trips</button>
+        </div>
+
+        <h2 id="destinations" class="section-title">Popular Destinations</h2>
+        <div class="grid" id="destGrid">
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600" alt="Bali">
+            <div class="card-body">
+              <span class="tag">Beach</span><span class="tag">Luxury</span>
+              <h3 style="margin: 10px 0">Bali, Indonesia</h3>
+              <div style="display:flex; justify-content: space-between; align-items:center">
+                <span style="color:var(--text-muted)">7 Days</span>
+                <strong style="color:var(--accent); font-size:1.2rem">$899</strong>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=600" alt="Paris">
+            <div class="card-body">
+              <span class="tag">City</span><span class="tag">Culture</span>
+              <h3 style="margin: 10px 0">Paris, France</h3>
+              <div style="display:flex; justify-content: space-between; align-items:center">
+                <span style="color:var(--text-muted)">5 Days</span>
+                <strong style="color:var(--accent); font-size:1.2rem">$1,199</strong>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1533689805703-03a4d2a6f9c9?auto=format&fit=crop&w=600" alt="Tokyo">
+            <div class="card-body">
+              <span class="tag">Food</span><span class="tag">Modern</span>
+              <h3 style="margin: 10px 0">Tokyo, Japan</h3>
+              <div style="display:flex; justify-content: space-between; align-items:center">
+                <span style="color:var(--text-muted)">10 Days</span>
+                <strong style="color:var(--accent); font-size:1.2rem">$1,450</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div id="deals" class="deals-banner">
+          <div>
+            <h2 style="margin:0">Flash Sale: 30% Off Swiss Alps!</h2>
+            <p style="margin: 10px 0 0">Book by Friday to secure the winter discount.</p>
+          </div>
+          <button class="btn" style="background:#fff; color:#0f172a">Claim Deal</button>
+        </div>
+      </section>
+
+      <aside>
+        <div class="booking-sidebar">
+          <h3>Quick Booking</h3>
+          <p style="color:var(--text-muted); font-size: 14px;">One of our experts will call you within 24 hours.</p>
+          <div class="field">
+            <label>Full Name</label>
+            <input type="text" id="bkName" placeholder="John Doe">
+          </div>
+          <div class="field">
+            <label>Email Address</label>
+            <input type="email" id="bkEmail" placeholder="john@example.com">
+          </div>
+          <div class="field">
+            <label>Destination</label>
+            <select id="bkDest">
+              <option>Bali, Indonesia</option>
+              <option>Paris, France</option>
+              <option>Tokyo, Japan</option>
+              <option>Swiss Alps</option>
+            </select>
+          </div>
+          <button class="btn" style="width:100%; padding:15px" id="submitBk">Request Quote</button>
+        </div>
+      </aside>
+    </div>
+
+    <section id="testimonials" class="testimonials-section">
+      <h2 class="section-title">What Our Travelers Say</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"The itinerary for our Bali trip was flawless. We didn't have to worry about a single transfer or booking!"</p>
+          <div class="user-info">
+            <img src="https://i.pravatar.cc/150?u=aisha" alt="User">
+            <div>
+              <strong>Aisha Khan</strong><br>
+              <small style="color:var(--text-muted)">Traveled to Bali</small>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Wanderly made our honeymoon in Paris absolutely magical. The hotel selection was top-tier."</p>
+          <div class="user-info">
+            <img src="https://i.pravatar.cc/150?u=mark" alt="User">
+            <div>
+              <strong>Mark Thompson</strong><br>
+              <small style="color:var(--text-muted)">Traveled to Paris</small>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★☆</div>
+          <p>"Excellent support! Our flight was delayed and the 24/7 team rebooked our hotel pickup instantly."</p>
+          <div class="user-info">
+            <img src="https://i.pravatar.cc/150?u=sarah" alt="User">
+            <div>
+              <strong>Sarah Jenkins</strong><br>
+              <small style="color:var(--text-muted)">Traveled to Tokyo</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Wanderly Travel Agency • <a href="#">Privacy Policy</a> • <a href="#">Terms</a></p>
+  </footer>
+
+  <script>
+    // 1. Dark Mode Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('dark-mode');
+      const isDark = body.classList.contains('dark-mode');
+      themeToggle.innerText = isDark ? '☀️' : '🌙';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    // Check for saved theme
+    if(localStorage.getItem('theme') === 'dark') {
+      body.classList.add('dark-mode');
+      themeToggle.innerText = '☀️';
+    }
+
+    // 2. Search Filter
+    document.getElementById('searchBtn').addEventListener('click', () => {
+      const q = document.getElementById('searchDest').value.toLowerCase();
+      const cards = document.querySelectorAll('.card');
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.style.display = text.includes(q) ? 'block' : 'none';
+      });
+    });
+
+    // 3. Booking Simulation
+    document.getElementById('submitBk').addEventListener('click', () => {
+      const name = document.getElementById('bkName').value;
+      if(!name) { alert("Please enter your name."); return; }
+      alert(`Thank you ${name}! Our agent will contact you shortly.`);
+    });
+
+    // 4. Set Year
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    // 5. Scroll to Book
+    document.getElementById('bookNowNav').addEventListener('click', () => {
+      document.querySelector('.booking-sidebar').scrollIntoView({behavior: 'smooth'});
+      document.getElementById('bkName').focus();
+    });
+  </script>
+</body>
+</html>
